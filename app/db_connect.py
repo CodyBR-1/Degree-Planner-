@@ -5,7 +5,6 @@ import pandas as pd
 DB_PATH = os.path.join(os.path.dirname(__file__), '..', 'database', 'degree_planner.db')
 
 def load_db(path: str = DB_PATH):
-    """Safely connects to the database and returns the core DataFrames."""
     if not os.path.exists(path):
         raise FileNotFoundError(f"Database tracking file not found at: {path}")
         
@@ -37,7 +36,6 @@ def get_connection():
     return sqlite3.connect(str(DB_FILE))
 
 def load_completed_from_db(student_id=1):
-    """Return a set of completed course_ids for the student."""
     with get_connection() as conn:
         cur = conn.cursor()
         cur.execute("SELECT course_id FROM StudentHistory WHERE student_id = ?", (student_id,))
@@ -45,7 +43,6 @@ def load_completed_from_db(student_id=1):
     return set(r[0] for r in rows)
 
 def add_completed_to_db(course_ids, student_id=1):
-    """Insert course completions (ignore duplicates)."""
     with get_connection() as conn:
         cur = conn.cursor()
         cur.executemany(
@@ -55,7 +52,6 @@ def add_completed_to_db(course_ids, student_id=1):
         conn.commit()
 
 def remove_completed_from_db(course_ids, student_id=1):
-    """Remove course completions."""
     with get_connection() as conn:
         cur = conn.cursor()
         cur.executemany(
@@ -64,13 +60,10 @@ def remove_completed_from_db(course_ids, student_id=1):
         )
         conn.commit()
 def load_completed_from_db():
-    """Placeholder: Returns a list or set of completed course IDs from the database."""
     return []
 
 def add_completed_to_db(course_ids):
-    """Placeholder: Adds a list of course IDs to the database."""
     pass
 
 def remove_completed_from_db(course_ids):
-    """Placeholder: Removes a list of course IDs from the database."""
     pass
