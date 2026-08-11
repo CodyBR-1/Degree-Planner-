@@ -5,7 +5,7 @@ from app.eligibility import has_all_prereqs
 TERMS = ["Spring", "Summer", "Fall"]
 
 def next_term(term: str) -> str:
-    """Increments academic term cleanly (e.g., 'Fall 2026' -> 'Spring 2027')."""
+
     try:
         name, year = term.split()
         year = int(year)
@@ -22,10 +22,7 @@ def plan_schedule(remaining: List[str],
                   prereqs_df: pd.DataFrame,
                   max_credits_per_term: int = 12,
                   start_term: str = "Spring 2026") -> List[Dict]:
-    """
-    Generates a legal term-by-term sequence map for outstanding graduation requirements.
-    Optimized to use O(1) dictionary maps instead of heavy pandas queries inside loop blocks.
-    """
+
     schedule = []
     current_term = start_term
     remaining_set = set(remaining)
